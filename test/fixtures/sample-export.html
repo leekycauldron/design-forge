@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meridian — Quarterly Insight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --ink: #1a1714;
+    --accent: #c2552b;
+    --accent-soft: #e8b09a;
+    --surface: #fffdf8;
+    --muted: #7a7268;
+    --radius-card: 18px;
+    --shadow-card: 0 18px 50px rgba(26, 23, 20, 0.12);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --dur-enter: 900ms;
+  }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Inter', sans-serif; }
+  h1, h2 { font-family: 'Fraunces', serif; font-weight: 600; }
+  h1 { font-size: 72px; line-height: 1.05; margin: 0 0 24px; }
+  h2 { font-size: 40px; }
+  p  { font-size: 18px; color: var(--muted); }
+  .hero { padding: 96px 80px 64px; }
+  .eyebrow { font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 32px 36px;
+    margin: 16px;
+  }
+  .stat { font-family: 'Fraunces', serif; font-size: 56px; color: var(--accent); }
+  .grid { display: flex; gap: 24px; padding: 0 80px; }
+  .rule { height: 3px; width: 64px; background: var(--accent); margin-bottom: 28px; }
+  .enter { animation: rise var(--dur-enter) var(--ease-out) both; }
+  .enter.d2 { animation-delay: 150ms; }
+  .enter.d3 { animation-delay: 300ms; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+  .badge { animation: pulse 2.4s ease-in-out infinite; background: var(--accent-soft); border-radius: 999px; padding: 8px 20px; display: inline-block; }
+</style>
+</head>
+<body>
+  <section class="hero">
+    <div class="eyebrow enter">Meridian Research</div>
+    <h1 class="enter d2">The quarter, in motion.</h1>
+    <div class="rule enter d2"></div>
+    <p class="enter d3">Three signals defined Q3 — distribution costs fell, retention compounded, and the new cohort outpaced every forecast.</p>
+    <span class="badge">+38% YoY</span>
+  </section>
+  <section class="grid">
+    <div class="card"><div class="stat" data-count="38">0</div><p>Revenue growth</p></div>
+    <div class="card"><div class="stat" data-count="92">0</div><p>Retention</p></div>
+    <div class="card"><canvas id="trend" width="420" height="200"></canvas><p>Weekly actives</p></div>
+  </section>
+  <script>
+    anime({
+      targets: '.stat',
+      innerHTML: (el) => [0, el.dataset.count],
+      round: 1,
+      duration: 1800,
+      delay: anime.stagger(200, { start: 400 }),
+      easing: 'easeOutExpo',
+    });
+    new Chart(document.getElementById('trend'), {
+      type: 'line',
+      data: {
+        labels: ['W1','W2','W3','W4','W5','W6'],
+        datasets: [{ data: [12, 19, 16, 24, 28, 34], borderColor: '#c2552b', tension: 0.35, pointRadius: 0 }],
+      },
+      options: { animation: { duration: 1600, easing: 'easeOutQuart' }, plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { display: false } } },
+    });
+  </script>
+</body>
+</html>

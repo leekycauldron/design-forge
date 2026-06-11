@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #101018; }
+  #ball { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: #4FC3F7; }
+  #bar { position: absolute; bottom: 120px; left: 160px; height: 40px; background: #FFD700; width: 0; }
+  #t { position: absolute; top: 60px; left: 160px; font: bold 90px 'Courier New', monospace; color: #fff; }
+</style>
+</head>
+<body>
+  <div id="t">0.00</div>
+  <div id="ball"></div>
+  <div id="bar"></div>
+  <script>
+    const DUR = 3000, ball = document.getElementById('ball'),
+          bar = document.getElementById('bar'), label = document.getElementById('t');
+    function frame(ts) {
+      const t = Math.min(ts, DUR);
+      const x = 160 + (t / DUR) * 1480;
+      const y = 480 - Math.abs(Math.sin(t / 1000 * Math.PI * 2)) * 320;
+      ball.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      bar.style.width = ((t / DUR) * 1600) + 'px';
+      label.textContent = (ts / 1000).toFixed(2);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    document.fonts.ready.then(() => { requestAnimationFrame(() => { window.__VISUAL_READY__ = true; }); });
+  </script>
+</body>
+</html>
